@@ -14,6 +14,7 @@ export async function getAbout(): Promise<About> {
     "populate[lifeImages][populate][image]": "true",
     "populate[coreValuesImage]": "true",
     "populate[coreValues]": "true",
+    "populate[certifications]": "true",
     // "populate[blocks][populate]": "*",
     "populate[seo][populate][shareImage]": "true",
   });
