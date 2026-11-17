@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getAbout } from "@/lib/api/about";
-import { getTimelineEntries } from "@/lib/api/timeline";
 import { buildMetadata } from "@/lib/utils/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,30 +9,26 @@ export async function generateMetadata(): Promise<Metadata> {
     return buildMetadata({
       seo: about.seo,
       fallbackTitle: "About Us",
-      fallbackDescription: about.introDiscription ?? about.heroText ?? "Learn about Mazarini Inc.'s history, mission, and commitment to delivering exceptional construction projects across the country.",
+      fallbackDescription: about.introDiscription ?? about.heroText ?? "Mazarini Inc. is a self-performing union WBE / DBE / SBSA construction company providing a broad range of government and commercial construction services.",
       fallbackImage: about.heroImage,
     });
   } catch {
     return buildMetadata({
       fallbackTitle: "About Us",
-      fallbackDescription: "Learn about Mazarini Inc.'s history, mission, and commitment to delivering exceptional construction projects across the country.",
+      fallbackDescription: "Mazarini Inc. is a self-performing union WBE / DBE / SBSA construction company providing a broad range of government and commercial construction services.",
     });
   }
 }
 import { getStrapiMediaUrl } from "@/lib/api/client";
 import { FadeIn } from "@/components/ui/fade-in";
-import { TimelineSection } from "@/components/about/timeline-section";
+import { UnionCertificationsSection } from "@/components/about/union-certifications-section";
 import { NumbersMarquee } from "@/components/about/numbers-marquee";
 import { LeadershipBlocksSection } from "@/components/about/leadership-blocks-section";
 import { CultureSection } from "@/components/about/culture-section";
 import { CoreValuesSection } from "@/components/about/core-values-section";
 import { LifeSection } from "@/components/about/life-section";
 import { IntroSection } from "@/components/home/intro-section";
-import type {
-  About as AboutType,
-  ContentBlock,
-  TimelineEntry,
-} from "@/lib/types/strapi";
+import type { About as AboutType } from "@/lib/types/strapi";
 import { ImgOrVideoHero } from "@/components/common/img-video-hero";
 import { YouMightBeInterested } from "@/components/common/you-might-be-interested";
 
@@ -59,6 +54,9 @@ const FALLBACK_ABOUT: AboutType = {
   leadershipHeading: null,
   leadershipDescription: null,
   leadershipBlocks: [],
+  unionHeading: null,
+  unionDescription: null,
+  certifications: [],
   cultureHeading: null,
   cultureDescription: null,
   cultureWatermark: null,
@@ -72,13 +70,9 @@ const FALLBACK_ABOUT: AboutType = {
 
 export default async function About(): Promise<React.ReactElement> {
   let about: AboutType = FALLBACK_ABOUT;
-  let timelineEntries: TimelineEntry[] = [];
 
   try {
-    [about, timelineEntries] = await Promise.all([
-      getAbout(),
-      getTimelineEntries(),
-    ]);
+    about = await getAbout();
   } catch {
     // Strapi unavailable or permissions not set — render with fallback data
   }
@@ -102,6 +96,12 @@ export default async function About(): Promise<React.ReactElement> {
 
       <NumbersMarquee stats={about.stats} />
 
+      <UnionCertificationsSection
+        heading={about.unionHeading}
+        description={about.unionDescription}
+        certifications={about.certifications ?? []}
+      />
+
       <CoreValuesSection
         image={about.coreValuesImage}
         values={about.coreValues}
@@ -117,12 +117,6 @@ export default async function About(): Promise<React.ReactElement> {
 
      */}
 
-      <TimelineSection
-        heading={about.timelineHeading}
-        description={about.timelineDescription}
-        entries={timelineEntries}
-      />
-      
       <CultureSection
         heading={about.cultureHeading}
         description={about.cultureDescription}
