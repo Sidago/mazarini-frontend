@@ -21,9 +21,9 @@ export function CoreValuesSection({
 
   if (!values.length) return null;
 
-  // Pad to nearest multiple of 4 for a complete desktop grid
+  // Pad to nearest multiple of 3 for a complete desktop grid
   const padded = [...values];
-  while (padded.length % 4 !== 0) {
+  while (padded.length % 3 !== 0) {
     padded.push({ id: -padded.length, title: "", description: null });
   }
 
@@ -95,7 +95,7 @@ export function CoreValuesSection({
         </div>
 
         {/* ── Desktop grid ── */}
-        <div className="relative hidden sm:grid sm:grid-cols-4 sm:grid-rows-2 h-[90vh]">
+        <div className="relative hidden sm:grid sm:grid-cols-3 sm:grid-rows-2 h-[90vh]">
           {padded.map((value, i) => {
             if (!value.title) {
               return <div key={`empty-${i}`} className="border border-white/15" />;

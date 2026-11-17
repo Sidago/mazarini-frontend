@@ -3,12 +3,13 @@
 import { motion } from "framer-motion";
 import type { AboutStat } from "@/lib/types/strapi";
 
+// Approved Mazarini Inc. figures. Shown wherever a page has no stats in Strapi,
+// so never add revenue, headcount, square footage, or location counts here.
 const DEFAULT_STATS: AboutStat[] = [
-  { id: 1, value: "$500M+", suffix: null, label: "Max Project Size", description: null },
-  { id: 2, value: "16", suffix: null, label: "Locations Nationwide", description: null },
-  { id: 3, value: "300M+", suffix: null, label: "Square Feet\nDelivered Annually", description: null },
-  { id: 4, value: "$14B", suffix: null, label: "2025 Revenue", description: null },
-  { id: 5, value: "3,300", suffix: null, label: "Team Members", description: null },
+  { id: 1, value: "2018", suffix: null, label: "Founded", description: null },
+  { id: 2, value: "75%+", suffix: null, label: "Year-over-year growth", description: null },
+  { id: 3, value: "4", suffix: null, label: "Union trade affiliations", description: null },
+  { id: 4, value: "100%", suffix: null, label: "Woman-owned", description: null },
 ];
 
 interface NumbersMarqueeProps {

@@ -249,6 +249,13 @@ export interface CoreValue {
   description: string | null;
 }
 
+export interface Certification {
+  id: number;
+  code: string;
+  name: string;
+  agency: string | null;
+}
+
 export interface About {
   id: number;
   documentId: string;
@@ -270,6 +277,9 @@ export interface About {
   leadershipHeading: string | null;
   leadershipDescription: string | null;
   leadershipBlocks: LeadershipBlock[];
+  unionHeading: string | null;
+  unionDescription: string | null;
+  certifications: Certification[];
   coreValuesImage: StrapiMedia | null;
   coreValues: CoreValue[];
   cultureHeading: string | null;
